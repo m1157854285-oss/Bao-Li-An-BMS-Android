@@ -21,6 +21,11 @@ public class GpsFilterTest {
   hist.observeSpeed(f.add(1250,8,39.1/3.6,.3).kmh);
   hist.observeSpeed(f.add(1500,8,37/3.6,.3).kmh);
   close(hist.maxSpeed(),39.1);check(UiRules.formatNumber(hist.maxSpeed(),0).equals("39"));
+  close(GpsFilter.peak(10000,18000,9000,50,39.1/3.6,.3),39.1);
+  check(Double.isNaN(GpsFilter.peak(10000,18000,11000,8,39.1/3.6,.3)));
+  check(Double.isNaN(GpsFilter.peak(10000,18000,9000,50,39.1/3.6,2)));
+  check(Double.isNaN(GpsFilter.peak(10000,41000,9000,8,39.1/3.6,.3)));
+  System.out.println("PASS delayed peak / speed accuracy / session boundaries");
   System.out.println("PASS sub-second accepted GPS peak retained / integer maximum display");
   System.out.println("PASS GPS walking / immediate start / near-zero / riding / gaps / stale-invalid / reset");
  }

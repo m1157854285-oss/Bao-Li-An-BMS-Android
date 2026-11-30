@@ -2,7 +2,17 @@ package io.bmsride.monitor;
 
 /** Phone GPS speed, responsive at walking pace; suppress only near-zero noise. */
 final class GpsFilter {
-    static final long MAX_AGE_MS=5000;
+    static final long MAX_AGE_MS=5000, PEAK_MAX_AGE_MS=30000;
+    // Speed accuracy is independent of horizontal position accuracy. A delayed or
+    // position-imprecise fix can contribute a peak, but not current speed/distance.
+    static double peak(long at,long now,long sessionStart,double accuracy,double mps,double speedAccuracy){
+        if(at<sessionStart||at>now||now-at>PEAK_MAX_AGE_MS||!Double.isFinite(mps)||mps<0||mps>60)return Double.NaN;
+        boolean precisePosition=Double.isFinite(accuracy)&&accuracy>0&&accuracy<=35;
+        boolean preciseSpeed=Double.isFinite(speedAccuracy)&&speedAccuracy>=0&&speedAccuracy<=0.8&&Double.isFinite(accuracy)&&accuracy>0&&accuracy<=75;
+        if(!precisePosition&&!preciseSpeed)return Double.NaN;
+        if(now-at>MAX_AGE_MS&&!preciseSpeed)return Double.NaN;
+        return mps<0.25?0:mps*3.6;
+    }
     static final class Result {
         final double kmh, meters;
         Result(double kmh,double meters){this.kmh=kmh;this.meters=meters;}

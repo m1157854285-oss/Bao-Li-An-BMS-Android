@@ -23,6 +23,11 @@ public class Lk86Test {
   b=s.feed(frame(0x1f,t2),300);check(b!=null&&Arrays.equals(b.temps,new double[]{9.6,9.7,8.2})&&Double.isNaN(b.mos));
   check(s.feed(frame(0x1f,new byte[]{3,0,0,0}),350)==null || s.temps.length==0);check(s.temps.length==0);
   check(s.feed(frame(0x20,new byte[44]),400)==null);check(s.feed(frame(0x20,c2),17000)==null);b=s.feed(frame(0x1e,l2),17100);check(b!=null&&b.temps.length==0);
+  byte[] cap=new byte[8];put(cap,0,3000);put(cap,2,42);put(cap,4,4000);put(cap,6,4200);
+  b=s.feed(frame(9,cap),17200);check(b!=null&&b.cycles==42&&Math.abs(b.ah-31.2)<1e-9);
+  put(cap,2,0);b=s.feed(frame(9,cap),17300);check(b!=null&&b.cycles==0);
+  put(cap,2,65535);b=s.feed(frame(9,cap),17400);check(b!=null&&b.cycles==-1);
+  System.out.println("PASS capacity frame candidate cycle count / zero / unavailable");
   System.out.println("PASS 20S 3mV / three probes / flags / malformed and stale data");
   System.out.println("PASS LK86 synthetic 20S screenshot values, fragmented frame, checksum, stale data, model gate, read whitelist, missing capacity/MOS");
  }
