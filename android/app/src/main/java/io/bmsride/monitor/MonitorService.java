@@ -20,6 +20,12 @@ import android.app.*;import android.content.*;import android.os.*;import android
  void beginRide(long now){gps=true;rideClock.start(now);}
  void enableGps(){if(gps)return;if(gpsListening){autoSession=false;invalidateGps();gpsSessionStart=SystemClock.elapsedRealtime();beginRide(gpsSessionStart);}else startListening(false);}
  void invalidateGps(){speed=Double.NaN;acc=Double.NaN;gpsAt=0;gpsFilter.reset();energy.breakInterval();autoGps.resetMotion();}
+ void migrateLegacyMileage(String input){
+  if(gpsListening||gps||mileage.trip()>0)throw new IllegalStateException("请先暂停GPS并重置单次里程");
+  double target=LegacyMileage.absolute(mileage.total(),input);
+  if(!ridePrefs.edit().putLong("total_km_bits",Double.doubleToRawLongBits(target)).commit())throw new IllegalStateException("保存失败，请勿删除旧版数据");
+  mileage=new Odometer(target);
+ }
  void persistMileage(){ridePrefs.edit().putLong("total_km_bits",Double.doubleToRawLongBits(mileage.total())).apply();}
  void stopGps(){rideClock.pause(SystemClock.elapsedRealtime());gps=false;gpsListening=false;autoSession=false;try{loc.removeUpdates(this);}catch(RuntimeException ignored){}invalidateGps();persistMileage();if(rev7!=null){rev7.stopped();rev7.saveRide(snapshot());}}
  void disableGps(){autoGps.manualPause();stopGps();}
