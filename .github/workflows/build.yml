@@ -1,6 +1,11 @@
-name: Build Android APK v6.6.6 (rev11 integration)
+name: Build Android APK v6.6.6 (rev15 native UI fixed-sign)
 on:
   workflow_dispatch:
+    inputs:
+      installed_cert_sha256:
+        description: 'Optional: SHA256 of installed APK certificate. Mismatch stops build.'
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
@@ -20,8 +25,10 @@ jobs:
         run: bash tests/run.sh
       - name: Android SDK and APK
         env:
-          BMS_PRIVATE_PEM_B64: ${{ secrets.BMS_PRIVATE_PEM_B64 }}
-          BMS_CERT_PEM_B64: ${{ secrets.BMS_CERT_PEM_B64 }}
+          BMS_RELEASE_KEYSTORE_B64: ${{ secrets.BMS_RELEASE_KEYSTORE_B64 }}
+          BMS_RELEASE_KEYSTORE_PASSWORD: ${{ secrets.BMS_RELEASE_KEYSTORE_PASSWORD }}
+          BMS_RELEASE_CERT_SHA256: ${{ secrets.BMS_RELEASE_CERT_SHA256 }}
+          BMS_INSTALLED_CERT_SHA256: ${{ inputs.installed_cert_sha256 }}
         id: apk
         continue-on-error: true
         run: |
@@ -35,6 +42,7 @@ jobs:
               SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)"
             fi
             test -x "$SDKMANAGER" || { echo 'Android sdkmanager not found'; exit 127; }
+            bash build-packages.sh check-signing
             echo "Using SDK: $ANDROID_HOME"
             echo "Using sdkmanager: $SDKMANAGER"
             "$SDKMANAGER" --version
@@ -48,7 +56,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: BMS-Ride20-Android-v6.6.6-r11
+          name: BMS-Ride20-Android-v6.6.6-r15
           path: |
             installers/*.apk
             installers/*.txt
@@ -58,7 +66,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: BMS666_22_complete_source
+          name: BMS666_26_complete_source
           path: |
             android/
             !android/.gradle/**
@@ -66,6 +74,9 @@ jobs:
             tests/
             build-packages.sh
             README.md
+            docs/
+            tools/
+            .gitignore
             FEATURE_STATUS.md
             .github/workflows/build.yml
           include-hidden-files: true
