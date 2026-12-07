@@ -3,6 +3,7 @@ PASS delayed peak / speed accuracy / session boundaries
 PASS sub-second accepted GPS peak retained / integer maximum display
 PASS GPS walking / immediate start / near-zero / riding / gaps / stale-invalid / reset
 PASS last validated MAC matching / unnamed advertisement / wrong device rejection / new target replacement
+PASS legacy odometer absolute migration / repeat-safe / trip reset / invalid input rejection
 PASS capacity frame candidate cycle count / zero / unavailable
 PASS 20S 3mV / three probes / flags / malformed and stale data
 PASS LK86 synthetic 20S screenshot values, fragmented frame, checksum, stale data, model gate, read whitelist, missing capacity/MOS

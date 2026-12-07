@@ -18,7 +18,7 @@ final class MetricPanel extends LinearLayout {
    for(int i=0;i<n;i++){if(i%2==0){row=new LinearLayout(a);LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-1,-2);rp.bottomMargin=a.dp(7);grid.addView(row,rp);}
     LinearLayout tile=a.vertical();tile.setPadding(a.dp(11),a.dp(10),a.dp(11),a.dp(10));GradientDrawable bg=new GradientDrawable();bg.setColor(a.BG==0xfff3f6fa?0xfff0f4f8:0xff0e1929);bg.setCornerRadius(a.dp(11));bg.setStroke(a.dp(1),a.BORDER);tile.setBackground(bg);
     names[i]=a.label("",12,a.MUT,false);names[i].setMinLines(2);names[i].setMaxLines(2);names[i].setEllipsize(android.text.TextUtils.TruncateAt.END);tile.addView(names[i],new LinearLayout.LayoutParams(-1,-2));a.gap(tile,5);
-    values[i]=a.label("",21,a.FG,true);values[i].setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));values[i].setSingleLine(true);values[i].setAutoSizeTextTypeUniformWithConfiguration(12,21,1,android.util.TypedValue.COMPLEX_UNIT_SP);tile.addView(values[i],new LinearLayout.LayoutParams(-1,a.dp(34)));
+    values[i]=a.label("",21,a.FG,true);values[i].setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));values[i].setMaxLines(2);values[i].setAutoSizeTextTypeUniformWithConfiguration(11,21,1,android.util.TypedValue.COMPLEX_UNIT_SP);tile.addView(values[i],new LinearLayout.LayoutParams(-1,a.dp(48)));
     LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);if(i%2!=0)lp.leftMargin=a.dp(7);row.addView(tile,lp);
     if(i==n-1&&i%2==0){LinearLayout.LayoutParams empty=new LinearLayout.LayoutParams(0,1,1);empty.leftMargin=a.dp(7);row.addView(new View(a),empty);}
    }

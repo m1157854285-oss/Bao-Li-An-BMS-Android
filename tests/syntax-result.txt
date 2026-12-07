@@ -1,1 +1,1 @@
-Parsed 42 Java files
+PASS syntax parse: 47 Java files (not Android type check)
