@@ -9,6 +9,11 @@ mkdir -p "$OUT"
 keys() {
   umask 077
   mkdir -p "$KEYS"
+  if [[ -n "${BMS_PRIVATE_PEM_B64:-}" || -n "${BMS_CERT_PEM_B64:-}" ]]; then
+    test -n "${BMS_PRIVATE_PEM_B64:-}" && test -n "${BMS_CERT_PEM_B64:-}" || { echo "Both signing secrets required"; exit 2; }
+    printf %s "$BMS_PRIVATE_PEM_B64" | base64 -d > "$KEYS/private.pem"
+    printf %s "$BMS_CERT_PEM_B64" | base64 -d > "$KEYS/certificate.pem"
+  fi
   if [[ ! -f "$KEYS/private.pem" && ! -f "$KEYS/certificate.pem" ]]; then
     openssl req -newkey rsa:2048 -nodes -keyout "$KEYS/private.pem" -x509 -days 3650 -out "$KEYS/certificate.pem" -subj '/CN=BMS Ride20 Development Test/'
   fi
@@ -26,9 +31,9 @@ android() {
   local apk="$ROOT/android/app/build/outputs/apk/release/app-release-unsigned.apk"
   test -s "$apk"
   "$bt/zipalign" -f 4 "$apk" "$OUT/.aligned.apk"
-  "$bt/apksigner" sign --key "$KEYS/private.pk8" --cert "$KEYS/certificate.pem" --out "$OUT/BMS_Ride20_Android_v6.6.6_r6.apk" "$OUT/.aligned.apk"
+  "$bt/apksigner" sign --key "$KEYS/private.pk8" --cert "$KEYS/certificate.pem" --out "$OUT/BMS_Ride20_Android_v6.6.6_r11.apk" "$OUT/.aligned.apk"
   rm -f "$OUT/.aligned.apk"
-  "$bt/apksigner" verify --verbose --print-certs "$OUT/BMS_Ride20_Android_v6.6.6_r6.apk" | tee "$OUT/APK-signature.txt"
+  "$bt/apksigner" verify --verbose --print-certs "$OUT/BMS_Ride20_Android_v6.6.6_r11.apk" | tee "$OUT/APK-signature.txt"
   openssl x509 -in "$KEYS/certificate.pem" -noout -fingerprint -sha256 > "$OUT/test-certificate.txt"
 }
 case "${1:-android}" in

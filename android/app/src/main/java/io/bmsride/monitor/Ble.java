@@ -2,7 +2,7 @@ package io.bmsride.monitor;
 import android.bluetooth.*;import android.bluetooth.le.*;import android.content.*;import android.os.*;import java.util.*;
 @SuppressWarnings("MissingPermission") final class Ble {
  interface Listener {void status(String s);void data(Protocol.Battery b);}
- final Context ctx;final Handler h=new Handler(Looper.getMainLooper());final BluetoothAdapter adapter;final Listener l;BluetoothGatt g;BluetoothGattCharacteristic tx;Lk86Decoder parser;boolean ready,busy,scanning,connected;int reg=3,lkPoll=0;long lastWrite;final Map<String,BluetoothDevice> devices=new LinkedHashMap<>();final Map<String,Integer> rssi=new HashMap<>();final Map<String,String> names=new HashMap<>();long dataFrames=0;final Runnable scanTimeout=()->stopScan();
+ final Context ctx;final Handler h=new Handler(Looper.getMainLooper());final BluetoothAdapter adapter;final Listener l;BluetoothGatt g;BluetoothGattCharacteristic tx;Lk86Decoder parser;boolean ready,busy,scanning,connected;int reg=3,lkPoll=0;long lastWrite;final Map<String,BluetoothDevice> devices=new LinkedHashMap<>();final Map<String,Integer> rssi=new HashMap<>();final Map<String,Long> rssiAt=new HashMap<>();final Map<String,String> names=new HashMap<>();long dataFrames=0;final Runnable scanTimeout=()->stopScan();
  final SharedPreferences prefs; final LastDevice last; String autoTarget=""; boolean automaticConnection; ScanCallback activeScan;
  final Runnable connectTimeout=()->{if(g!=null&&dataFrames==0)fail("连接或读取超时");};
  boolean autoSearching(){return scanning&&!autoTarget.isEmpty();}
@@ -15,11 +15,11 @@ import android.bluetooth.*;import android.bluetooth.le.*;import android.content.
  void scan(){if(automaticConnection&&dataFrames==0)close();startScan("");}
  void startScan(String target){
   stopScan(); BluetoothDevice active=g==null?null:g.getDevice();String activeName=active==null?null:name(active);
-  devices.clear();rssi.clear();names.clear();if(active!=null){devices.put(active.getAddress(),active);names.put(active.getAddress(),activeName);}
+  devices.clear();rssi.clear();rssiAt.clear();names.clear();if(active!=null){devices.put(active.getAddress(),active);names.put(active.getAddress(),activeName);}
   if(adapter==null||!adapter.isEnabled()||adapter.getBluetoothLeScanner()==null){l.status("请打开蓝牙 · 可手动扫描设备");return;}
   autoTarget=target;scanning=true;
   final ScanCallback callback=new ScanCallback(){
-   public void onScanResult(int type,ScanResult r){h.post(()->{if(!scanning||activeScan!=this)return;BluetoothDevice d=r.getDevice();String a=d.getAddress();devices.put(a,d);rssi.put(a,r.getRssi());String n=r.getScanRecord()==null?null:r.getScanRecord().getDeviceName();if(n!=null&&!n.trim().isEmpty())names.put(a,n);
+   public void onScanResult(int type,ScanResult r){h.post(()->{if(!scanning||activeScan!=this)return;BluetoothDevice d=r.getDevice();String a=d.getAddress();devices.put(a,d);rssi.put(a,r.getRssi());rssiAt.put(a,SystemClock.elapsedRealtime());String n=r.getScanRecord()==null?null:r.getScanRecord().getDeviceName();if(n!=null&&!n.trim().isEmpty())names.put(a,n);
     if(g==null&&!autoTarget.isEmpty()&&last.matches(a,name(d))){if(!supported(d))names.put(a,last.name);connectInternal(d,true);}
    });}
    public void onScanFailed(int e){h.post(()->{if(activeScan!=this)return;stopScan();l.status("扫描失败 "+e+" · 可手动重试");});}
@@ -34,6 +34,7 @@ import android.bluetooth.*;import android.bluetooth.le.*;import android.content.
  void rememberValidated(BluetoothDevice d){String address=d.getAddress(),n=name(d);if(!last.remember(address,n))return;prefs.edit().putString("last_bms_address",last.address).putString("last_bms_name",last.name).apply();}
  void tick(){if(!ready||g==null||tx==null)return;if(busy){if(SystemClock.elapsedRealtime()-lastWrite>3000)fail("BLE 写入超时");return;}if(!parser.confirmed){if(!parser.model.isEmpty()){fail("保锂安型号不匹配");return;}reg=2;}else{int[] cycle={0x1e,0x20,0x09,0x1e,0x20,0x1f,0x1e,0x20,0x1e,0x20};reg=cycle[lkPoll++%cycle.length];}byte[] b=Lk86Decoder.request(reg);tx.setWriteType(BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE);tx.setValue(b);busy=g.writeCharacteristic(tx);lastWrite=SystemClock.elapsedRealtime();if(!busy)l.status("读取请求失败");}
  final BluetoothGattCallback cb=new BluetoothGattCallback(){
+ public void onReadRemoteRssi(BluetoothGatt x,int value,int status){h.post(()->{if(x==g&&status==BluetoothGatt.GATT_SUCCESS){rssi.put(x.getDevice().getAddress(),value);rssiAt.put(x.getDevice().getAddress(),SystemClock.elapsedRealtime());}});}
   public void onConnectionStateChange(BluetoothGatt x,int status,int state){h.post(()->{if(x!=g)return;if(status!=0||state==BluetoothProfile.STATE_DISCONNECTED){fail("蓝牙已断开 "+status);return;}if(state==BluetoothProfile.STATE_CONNECTED){connected=true;l.status("蓝牙已连接 · 正在发现服务");if(!x.discoverServices())fail("服务发现失败");}});}
   public void onServicesDiscovered(BluetoothGatt x,int status){h.post(()->{if(x!=g)return;if(status!=0){fail("服务发现失败");return;}UUID rxid=UUID.fromString("00010203-0405-0607-0809-0a0b0c0dffe1"),txid=UUID.fromString("00010203-0405-0607-0809-0a0b0c0dffe2");BluetoothGattCharacteristic rx=null;for(BluetoothGattService svc:x.getServices()){for(BluetoothGattCharacteristic c:svc.getCharacteristics()){int p=c.getProperties();if(c.getUuid().equals(rxid)&&(p&BluetoothGattCharacteristic.PROPERTY_NOTIFY)!=0)rx=c;if(c.getUuid().equals(txid)&&(p&BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE)!=0)tx=c;}}if(rx==null||tx==null||!x.setCharacteristicNotification(rx,true)){fail("找不到读写特征");return;}BluetoothGattDescriptor d=rx.getDescriptor(id(0x2902));if(d==null){fail("缺少通知描述符");return;}d.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);if(!x.writeDescriptor(d))fail("订阅失败");});}
   public void onDescriptorWrite(BluetoothGatt x,BluetoothGattDescriptor d,int status){h.post(()->{if(x!=g)return;if(status!=0){fail("订阅失败");return;}ready=true;l.status("已订阅，等待有效20串数据");});}

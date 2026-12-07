@@ -2,7 +2,8 @@ plugins { id 'com.android.application' }
 android {
  namespace 'io.bmsride.monitor'
  compileSdk 35
- defaultConfig { applicationId 'io.bmsride.monitor'; minSdk 26; targetSdk 34; versionCode 17; versionName '6.6.6' }
+ defaultConfig { applicationId 'io.bmsride.monitor'; minSdk 26; targetSdk 34; versionCode 22; versionName '6.6.6' }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
+
 

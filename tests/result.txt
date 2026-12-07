@@ -7,9 +7,13 @@ PASS capacity frame candidate cycle count / zero / unavailable
 PASS 20S 3mV / three probes / flags / malformed and stale data
 PASS LK86 synthetic 20S screenshot values, fragmented frame, checksum, stale data, model gate, read whitelist, missing capacity/MOS
 PASS lifetime/trip distance increments / repeated resets / saved double roundtrip / invalid distance rejection
+ParkingLogic PASS 9
 PASS LK8625 shared battery model / valid cells / delta / defensive copy
 PASS pause / disconnect / reset retains last range / next trip replaces estimate / battery change clears cache
+PASS: 50 assertions
+PASS 63 assertions
 PASS start/pause/resume/reset/format ride time
+RideMathTest PASS
 PASS paired GPS/BLE energy, missing data, disconnect, gap, reset
 PASS 60min chart window / missing data / maximum speed / reset / defensive copy
 PASS stable brand title / complete connected device name / no duplicate brand

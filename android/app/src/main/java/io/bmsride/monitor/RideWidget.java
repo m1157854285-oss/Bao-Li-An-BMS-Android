@@ -1,0 +1,7 @@
+package io.bmsride.monitor;
+import android.app.*;import android.appwidget.*;import android.content.*;import android.widget.*;import org.json.*;
+public class RideWidget extends AppWidgetProvider {
+ static void publish(Context c,JSONObject j){c.getSharedPreferences("widget",0).edit().putString("data",j.toString()).putLong("at",System.currentTimeMillis()).apply();refresh(c);}
+ static void refresh(Context c){AppWidgetManager m=AppWidgetManager.getInstance(c);int[] ids=m.getAppWidgetIds(new ComponentName(c,RideWidget.class));if(ids.length==0)return;SharedPreferences p=c.getSharedPreferences("widget",0);String s="暂无数据";try{JSONObject j=new JSONObject(p.getString("data","{}"));s="电量 "+RideMath.number(j.optDouble("soc"),1)+"%  ·  续航 "+RideMath.number(j.optDouble("range"),0)+" km\n车速 "+RideMath.number(j.optDouble("speed"),0)+" km/h  ·  "+(j.optBoolean("bmsValid")?"上次已连接":"未连接")+"\n最近记录 "+new java.text.SimpleDateFormat("MM-dd HH:mm:ss",java.util.Locale.CHINA).format(new java.util.Date(p.getLong("at",0)));}catch(Exception ignored){}RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.ride_widget);v.setTextViewText(R.id.widget_data,s);v.setOnClickPendingIntent(R.id.widget_root,PendingIntent.getActivity(c,32,new Intent(c,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT));m.updateAppWidget(ids,v);}
+ @Override public void onUpdate(Context c,AppWidgetManager m,int[] ids){refresh(c);}
+}
