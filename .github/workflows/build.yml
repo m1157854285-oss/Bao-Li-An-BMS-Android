@@ -1,4 +1,4 @@
-name: Build Android APK v6.6.6 (rev6)
+name: Build Android APK v6.6.6 (rev11 integration)
 on:
   workflow_dispatch:
 permissions:
@@ -16,7 +16,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Core Java tests
+        run: bash tests/run.sh
       - name: Android SDK and APK
+        env:
+          BMS_PRIVATE_PEM_B64: ${{ secrets.BMS_PRIVATE_PEM_B64 }}
+          BMS_CERT_PEM_B64: ${{ secrets.BMS_CERT_PEM_B64 }}
         id: apk
         continue-on-error: true
         run: |
@@ -43,12 +48,27 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: BMS-Ride20-Android-v6.6.6-r6
+          name: BMS-Ride20-Android-v6.6.6-r11
           path: |
             installers/*.apk
             installers/*.txt
             apk-build.log
           if-no-files-found: warn
+      - name: Upload complete source
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BMS666_22_complete_source
+          path: |
+            android/
+            !android/.gradle/**
+            !android/app/build/**
+            tests/
+            build-packages.sh
+            README.md
+            FEATURE_STATUS.md
+            .github/workflows/build.yml
+          include-hidden-files: true
       - name: Report APK build result
         if: always()
         run: |
