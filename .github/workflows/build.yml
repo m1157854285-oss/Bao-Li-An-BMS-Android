@@ -1,4 +1,4 @@
-name: Build Android APK v6.6.6 (rev18 road map UI fixed-sign)
+name: Build Android APK v6.6.6 (rev19 chart order cleanup fixed-sign)
 on:
   workflow_dispatch:
     inputs:
@@ -56,7 +56,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: BMS-Ride20-Android-v6.6.6-r18
+          name: BMS-Ride20-Android-v6.6.6-r19
           path: |
             installers/*.apk
             installers/*.txt
@@ -66,7 +66,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: BMS666_29_complete_source
+          name: BMS666_30_complete_source
           path: |
             android/
             !android/.gradle/**
