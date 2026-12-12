@@ -2,17 +2,10 @@ package io.bmsride.monitor;
 import android.app.*;import android.content.*;import android.graphics.*;import android.view.*;import android.widget.*;import android.os.*;import org.json.*;import java.util.*;
 /** Native analytics UI. Values are obtained from the shared service only. */
 final class AdvancedUi {
- final Rev7Ui u; final MainActivity a; MetricPanel battery,ride,charge; long lastRefresh; AdvancedUi(Rev7Ui u){this.u=u;a=u.a;}
+ final Rev7Ui u; final MainActivity a; AdvancedUi(Rev7Ui u){this.u=u;a=u.a;}
  Rev7Engine e(){return u.e();} AdvancedEngine x(){return e()==null?null:e().advanced;} String f(double v,int n){return u.f(v,n);} String f(JSONObject j,String k,int n){return u.f(j,k,n);} JSONObject j(){return a.service==null?new JSONObject():a.service.snapshot();}
- void reset(){battery=ride=charge=null;}
- void overview(){LinearLayout c=u.module("电池进阶状态");battery=u.metrics(c);u.action(c,"容量、单串及负载分析",this::batteryDialog);u.action(c,"充电过程与历史报告",this::chargeDialog);}
- void ride(){LinearLayout c=u.module("动力与返程规划");ride=u.metrics(c);u.action(c,"返程 / 目标距离计算",this::planner);u.action(c,"速度能耗、功率分布",this::rideDialog);u.action(c,"负载曲线",()->curve("power",-1));u.action(c,"横屏仪表",()->u.fullLandscape());}
  void history(){LinearLayout c=u.module("历史统计与事件");u.action(c,"骑行日历 / 年度报告",this::calendar);u.action(c,"历史行程对比",this::compare);u.action(c,"异常事件与时间轴",()->records(new String[]{"event","timeline"},"事件中心"));u.action(c,"充电完整报告",()->records(new String[]{"charge"},"充电报告"));u.action(c,"导出异常 / 充电 / 健康记录",()->chooseExport());}
- void analysis(){LinearLayout c=u.module("电池专项分析");u.action(c,"电池容量 / SOH / 衰减",this::batteryDialog);u.action(c,"单串电芯详情",this::cellSelect);u.action(c,"温度趋势 / 静置电压恢复",this::batteryDialog);c=u.module("骑行动力与能耗");u.action(c,"速度区间 / 海拔 / 加速",this::rideDialog);u.action(c,"充电器与静置耗电",this::chargeDialog);u.action(c,"电压 / 电流 / 功率曲线",()->curve("voltage",-1));c=u.module("数据与协议");u.action(c,"协议能力与数据质量",this::capability);}
  void device(){LinearLayout c=u.module("车辆、显示与存储");u.action(c,"车辆档案及容量 / 电价",this::profile);u.action(c,"主题及采样模式",this::display);u.action(c,"仪表布局",this::layout);c=u.module("存储与维护");u.action(c,"智能结束 / 充电目标 / 备份",this::settings);u.action(c,"旧版总里程迁移",this::legacyMileage);u.action(c,"数据存储管理",this::storage);u.action(c,"蓝牙信号诊断",this::rssi);}
- void refresh(JSONObject j){AdvancedEngine x=x();if(x==null)return;boolean b=j.optBoolean("bmsValid"),g=j.optBoolean("gpsValid");
- if(battery!=null){double v=b?x.remaining(j):Double.NaN;battery.update("智能状态 · "+x.mode,b?a.TEAL:a.MUT,"剩余电能为估算；均衡 / 保护位尚未验证。","剩余电能",f(v/1000,2)+" kWh","等效循环（本机观测）",f(Rev9Math.equivalentCycles(x.counter.ah(),x.nominal()),2),"T1 温度趋势",f(b?x.trends[0].perMinute():Double.NaN,2)+" °C/min","T2 温度趋势",f(b?x.trends[1].perMinute():Double.NaN,2)+" °C/min","T3 温度趋势",f(b?x.trends[2].perMinute():Double.NaN,2)+" °C/min");battery.tint(0,a.TEAL);}
- if(ride!=null){double p=b?Rev8Math.batteryPower(j.optDouble("voltage"),j.optDouble("current")):Double.NaN;ride.update("电池与 GPS 观测",a.MUT,"坡度为估算。瞬时耗电仅在有效放电和速度样本下计算。","电池端功率",f(p,0)+" W","瞬时耗电",f(b&&g&&j.optDouble("current")<0?Rev8Math.instantWhKm(p,j.optDouble("speed")):Double.NaN,1)+" Wh/km","近 1 km 耗电",f(x.windows.nearOneKm(),1)+" Wh/km","海拔",f(g?x.elevation.altitude():Double.NaN,0)+" m","累计爬升",f(x.elevation.ascent(),0)+" m","坡度（估算）",f(g?x.elevation.slope():Double.NaN,1)+"%");ride.tint(0,a.AMBER);}}
  LinearLayout content(){return DetailUi.content(a);}
  void show(String title,LinearLayout c){DetailUi.show(a,title,c);}
  void msg(String title,String text){LinearLayout c=content();DetailUi.note(a,c,text);show(title,c);}
