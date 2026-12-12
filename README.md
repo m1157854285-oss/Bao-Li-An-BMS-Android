@@ -1,13 +1,12 @@
-# 保锂安 V6.6.6 rev18（versionCode 29）
+# 保锂安 V6.6.6 rev19（versionCode 30）
 
-在 rev17 精简版基础上，增加骑行统计卡上方24dp间隔；历史详情新增可选在线道路地图及原始GPS轨迹叠加；设备页删除指定卡片与条目。原基础仪表、五页导航、历史、BLE、GPS、总里程、备份和固定签名保持不变。
+基于 rev18，电芯柱图分行加粗、柱顶三位小数电压；仪表布局支持排序、保存、默认恢复；清理已废弃功能的入口及后台任务。保留基础监测、里程、历史地图、历史、提醒和固定签名。旧数据不主动清空。分析页仍为空状态。
 
-- [更新与编译教程](docs/REV18_MAP_UI.md)
+- [新版更新及编译教程](docs/REV19_CHART_ORDER_CLEANUP.md)
 - [固定签名说明](docs/FIXED_SIGNING.md)
-- [历史功能清单](FEATURE_STATUS.md)
-- `bash tests/run.sh`：17组核心Java测试（含地图投影）
-- `bash build-packages.sh check-signing`：验证固定签名，需现有三个 Secrets
+- [rev18 地图说明](docs/REV18_MAP_UI.md)
+- [历史功能清单及本次变更](FEATURE_STATUS.md)
+- `bash tests/run.sh`：17组核心 Java 测试（含柱图刻度和仪表排序）
+- `bash build-packages.sh check-signing`：验证固定签名，需已有三个 Secrets
 
-地图采用 OpenStreetMap 标准在线瓦片，点击加载前需确认；地图服务可见请求区域和 IP，不上传完整行程。只请求可见瓦片、不预下载，缓存遵守响应有效期；无网或服务不可达保留离线轨迹。中国部分地区覆盖或可达性可能有限，不是高德地图。见 https://operations.osmfoundation.org/policies/tiles/ 。
-
-原包名 io.bmsride.monitor、应用名保锂安、版本名6.6.6不变。不要重新生成密钥。相同固定签名的已安装版本可直接覆盖升级。核心测试和JDK语法检查已通过，未执行完整Android SDK编译或真机测试。
+应用包名 io.bmsride.monitor、版本名6.6.6、应用名称保锂安不变；内部版本号30，继续使用原固定签名。未运行完整Android SDK编译或手机实机测试。

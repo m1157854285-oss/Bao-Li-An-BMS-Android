@@ -1,15 +1,15 @@
 PASS opt-in / connected gate / stationary noise / two distinct fixes / accuracy / pause and reconnect / ride clock
+CellChartScale PASS 12 checks
+DashboardOrder PASS 10 checks
 PASS delayed peak / speed accuracy / session boundaries
 PASS sub-second accepted GPS peak retained / integer maximum display
 PASS GPS walking / immediate start / near-zero / riding / gaps / stale-invalid / reset
 PASS last validated MAC matching / unnamed advertisement / wrong device rejection / new target replacement
-PASS legacy odometer absolute migration / repeat-safe / trip reset / invalid input rejection
 PASS capacity frame candidate cycle count / zero / unavailable
 PASS 20S 3mV / three probes / flags / malformed and stale data
 PASS LK86 synthetic 20S screenshot values, fragmented frame, checksum, stale data, model gate, read whitelist, missing capacity/MOS
 MapProjection PASS (15 checks)
 PASS lifetime/trip distance increments / repeated resets / saved double roundtrip / invalid distance rejection
-ParkingLogic PASS 9
 PASS LK8625 shared battery model / valid cells / delta / defensive copy
 PASS pause / disconnect / reset retains last range / next trip replaces estimate / battery change clears cache
 PASS: 50 assertions

@@ -14,18 +14,12 @@ import android.app.*;import android.content.*;import android.os.*;import android
  void reconcileAutoGps(){autoGps.connection(autoLink());if(autoSession&&(!autoGps.enabled()||!autoGps.connected()))stopGps();if(!gpsListening&&autoGps.shouldArm())startListening(true);}
  void startListening(boolean automatic){
   if(gpsListening)return;
-  try{invalidateGps();autoSession=automatic;gpsSessionStart=SystemClock.elapsedRealtime();gpsListening=true;loc.requestLocationUpdates(LocationManager.GPS_PROVIDER,0L,0f,this);rev7.startGnss();if(!automatic)beginRide(gpsSessionStart);}
+  try{invalidateGps();autoSession=automatic;gpsSessionStart=SystemClock.elapsedRealtime();gpsListening=true;loc.requestLocationUpdates(LocationManager.GPS_PROVIDER,0L,0f,this);if(!automatic)beginRide(gpsSessionStart);}
   catch(RuntimeException e){stopGps();if(automatic)autoGps.manualPause();status="GPS 不可用: "+e.getMessage();}
  }
  void beginRide(long now){gps=true;rideClock.start(now);}
  void enableGps(){if(gps)return;if(gpsListening){autoSession=false;invalidateGps();gpsSessionStart=SystemClock.elapsedRealtime();beginRide(gpsSessionStart);}else startListening(false);}
  void invalidateGps(){speed=Double.NaN;acc=Double.NaN;gpsAt=0;gpsFilter.reset();energy.breakInterval();autoGps.resetMotion();}
- void migrateLegacyMileage(String input){
-  if(gpsListening||gps||mileage.trip()>0)throw new IllegalStateException("请先暂停GPS并重置单次里程");
-  double target=LegacyMileage.absolute(mileage.total(),input);
-  if(!ridePrefs.edit().putLong("total_km_bits",Double.doubleToRawLongBits(target)).commit())throw new IllegalStateException("保存失败，请勿删除旧版数据");
-  mileage=new Odometer(target);
- }
  void persistMileage(){ridePrefs.edit().putLong("total_km_bits",Double.doubleToRawLongBits(mileage.total())).apply();}
  void stopGps(){rideClock.pause(SystemClock.elapsedRealtime());gps=false;gpsListening=false;autoSession=false;try{loc.removeUpdates(this);}catch(RuntimeException ignored){}invalidateGps();persistMileage();if(rev7!=null){rev7.stopped();rev7.saveRide(snapshot());}}
  void disableGps(){autoGps.manualPause();stopGps();}
@@ -34,7 +28,6 @@ import android.app.*;import android.content.*;import android.os.*;import android
   long now=SystemClock.elapsedRealtime(),at=l.getElapsedRealtimeNanos()/1000000L;
   if(!gpsListening||!LocationManager.GPS_PROVIDER.equals(l.getProvider())||at<=0||at<gpsSessionStart||at>now)return;
   if(autoSession&&!autoLink()){reconcileAutoGps();return;}
- rev7.raw(l,at);
   double accuracy=l.hasAccuracy()?l.getAccuracy():Double.NaN,mps=l.hasSpeed()?l.getSpeed():Double.NaN,sa=l.hasSpeedAccuracy()?l.getSpeedAccuracyMetersPerSecond():Double.NaN;
   if(gps)history.observeSpeed(GpsFilter.peak(at,now,gpsSessionStart,accuracy,mps,sa));
   if(now-at>GpsFilter.MAX_AGE_MS||at<=gpsAt)return;

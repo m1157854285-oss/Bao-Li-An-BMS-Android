@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ROOT=$PWD
 OUT="$ROOT/installers"
-APK_NAME=BMS_Ride20_Android_v6.6.6_r18.apk
+APK_NAME=BMS_Ride20_Android_v6.6.6_r19.apk
 APP_ID=io.bmsride.monitor
 for var in BMS_RELEASE_KEYSTORE_B64 BMS_RELEASE_KEYSTORE_PASSWORD BMS_RELEASE_CERT_SHA256; do
   if [[ -z "${!var:-}" ]]; then echo "Missing signing secret: $var" >&2; exit 2; fi
