@@ -124,8 +124,8 @@ import android.animation.ValueAnimator;import android.view.animation.DecelerateI
   LinearLayout legend=new LinearLayout(this);legend.setGravity(Gravity.CENTER);legend.addView(label("━ 行驶速度 km/h",11,BLUE,false));TextView e=label("   ━ 平均耗电 Wh/km",11,AMBER,false);legend.addView(e);hero.addView(legend);trend=new Trend(this);hero.addView(trend,new LinearLayout.LayoutParams(-1,dp(145)));TextView help=label("近60分钟 · 双独立刻度 · 点击或横向拖动查看数值",11,MUT,false);hero.addView(help);gap(hero,5);hero.addView(label("车速/里程来自手机 GPS（支持步行低速）；耗电来自 BLE 电池，仅统计两者均有效的区间。",11,MUT,false));addCard(hero);
   tiles(new String[]{"单次里程","最高速度","平均耗电"},0,3);tiles(new String[]{"预计续航(估算)","GPS 精度","骑行时间"},3,3);
   gpsActions();
- 
- rev7Ui.gps();
+  gap(body,24); // clear separation below reset button
+  rev7Ui.gps();
  }
  int deltaColor(double v){return !Double.isFinite(v)?MUT:UiRules.deltaWarning(v)?RED:TEAL;}
  void val(int i,String text,int color){if(values[i]!=null){values[i].setText(text);values[i].setTextColor(color);}}

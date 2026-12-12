@@ -7,6 +7,7 @@ PASS legacy odometer absolute migration / repeat-safe / trip reset / invalid inp
 PASS capacity frame candidate cycle count / zero / unavailable
 PASS 20S 3mV / three probes / flags / malformed and stale data
 PASS LK86 synthetic 20S screenshot values, fragmented frame, checksum, stale data, model gate, read whitelist, missing capacity/MOS
+MapProjection PASS (15 checks)
 PASS lifetime/trip distance increments / repeated resets / saved double roundtrip / invalid distance rejection
 ParkingLogic PASS 9
 PASS LK8625 shared battery model / valid cells / delta / defensive copy
