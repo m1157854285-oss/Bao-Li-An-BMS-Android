@@ -1,0 +1,6 @@
+rev22 verification
+- Core Java: 21 active test classes passed; HistoryPlan 37 checks; previous 30 map checks passed.
+- JDK parse: 65 Java files; XML/YAML/bash syntax passed.
+- Static wiring: selected ride ID / exact ID+kind query / default mode / no app consent modal / offline separate entry checked. Not an Android instrumentation test.
+- Signing script differs only by APK filename; manifest unchanged; no old source path removed.
+- Android compile, signed APK and live map/device behavior: not tested in this environment. No actual mismatched ride record provided.

@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 J=android/app/src/main/java/io/bmsride/monitor
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-javac -encoding UTF-8 -d "$T" "$J"/{AutoGps,GpsFilter,LastDevice,Lk86Decoder,Odometer,Protocol,RangeEstimate,RideClock,TripEnergy,TripHistory,UiRules,RideMath,Rev8Math,Rev9Math,MapProjection,HistoryRoute,CellChartScale,DashboardOrder,AmapWebUrls,AmapWebTrack}.java tests/*Test.java
+javac -encoding UTF-8 -d "$T" "$J"/{AutoGps,GpsFilter,LastDevice,Lk86Decoder,Odometer,Protocol,RangeEstimate,RideClock,TripEnergy,TripHistory,UiRules,RideMath,Rev8Math,Rev9Math,MapProjection,HistoryRoute,CellChartScale,DashboardOrder,AmapWebUrls,AmapWebTrack,HistoryPlan}.java tests/*Test.java
 for f in tests/*Test.java; do
   # Comment-only tombstones replace the retired test source on GitHub web uploads.
   name=$(basename "$f" .java)

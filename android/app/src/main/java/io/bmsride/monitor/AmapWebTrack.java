@@ -8,22 +8,25 @@ final class AmapWebTrack {
   final double lat,lon;
   Point(double lat,double lon){if(!MapProjection.valid(lat,lon))throw new IllegalArgumentException("Invalid GPS");this.lat=lat;this.lon=lon;}
  }
- final Point start,end,center;
- final int zoom,count;
- private AmapWebTrack(Point start,Point end,Point center,int zoom,int count){this.start=start;this.end=end;this.center=center;this.zoom=zoom;this.count=count;}
+ final Point start,end,center,displayCenter;
+ final int zoom,count,displayZoom;
+ private AmapWebTrack(Point start,Point end,Bounds raw,Bounds converted,int count){this.start=start;this.end=end;center=raw.center();zoom=raw.zoom(count);displayCenter=converted.center();displayZoom=converted.zoom(count);this.count=count;}
+ private static final class Bounds {
+  double minX=Double.POSITIVE_INFINITY,maxX=Double.NEGATIVE_INFINITY,minY=minX,maxY=maxX,prevX;
+  void add(Point p){double x=MapProjection.x(p.lon),y=MapProjection.y(p.lat);if(Double.isFinite(minX))x=MapProjection.near(x,prevX);prevX=x;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);}
+  Point center(){double x=(minX+maxX)/2;x-=Math.floor(x);double lat=Math.toDegrees(Math.atan(Math.sinh(Math.PI*(1-2*(minY+maxY)/2))));return new Point(lat,x*360-180);}
+  int zoom(int count){return count==1?16:Math.max(3,Math.min(17,MapProjection.fit(maxX-minX,maxY-minY,240,280,256)));}
+ }
  static AmapWebTrack from(HistoryRoute route){
-  Point first=null,last=null;double minX=Double.POSITIVE_INFINITY,maxX=Double.NEGATIVE_INFINITY,minY=minX,maxY=maxX,prevX=0;
+  Point first=null,last=null;Bounds raw=new Bounds(),converted=new Bounds();
   for(List<HistoryRoute.Point> seg:route.segments)for(HistoryRoute.Point p:seg){
-   Point q=new Point(p.lat,p.lon);if(first==null)first=q;
-   double x=MapProjection.x(q.lon),y=MapProjection.y(q.lat);if(last!=null)x=MapProjection.near(x,prevX);
-   prevX=x;last=q;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
+   Point q=new Point(p.lat,p.lon);if(first==null)first=q;last=q;raw.add(q);converted.add(display(q));
   }
   if(first==null)throw new IllegalArgumentException("No valid GPS");
-  double x=(minX+maxX)/2;x-=Math.floor(x);double lat=Math.toDegrees(Math.atan(Math.sinh(Math.PI*(1-2*(minY+maxY)/2))));
-  Point center=new Point(lat,x*360-180);
-  int z=route.count==1?16:Math.max(3,Math.min(17,MapProjection.fit(maxX-minX,maxY-minY,240,280,256)));
-  return new AmapWebTrack(first,last,center,z,route.count);
+  return new AmapWebTrack(first,last,raw,converted,route.count);
  }
+ // Fit the actual displayed coordinates, then pass GCJ-02 to the URL without converting twice.
+ String areaUrl(){return AmapWebUrls.map(displayCenter.lon,displayCenter.lat,displayZoom);}
  static boolean canPlan(Point from,Point to){
   double dLat=Math.toRadians(to.lat-from.lat),dLon=Math.toRadians(to.lon-from.lon);
   double h=Math.pow(Math.sin(dLat/2),2)+Math.cos(Math.toRadians(from.lat))*Math.cos(Math.toRadians(to.lat))*Math.pow(Math.sin(dLon/2),2);
