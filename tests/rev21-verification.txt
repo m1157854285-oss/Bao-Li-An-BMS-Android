@@ -1,0 +1,29 @@
+rev21 build verification
+基线：BMS666_31_download.zip / BMS666_31_source.zip
+核心测试：20类通过（新增地图30项断言）
+Java 语法解析：62文件通过（含测试文件；非Android类型检查）
+XML、YAML、shell 语法：通过
+原签名构建脚本：仅APK名r20→r21；工作流仅版本标识变化
+原AndroidManifest、其他既有Java文件、数据结构和采集逻辑：逐字节一致
+高德SDK引用及旧Key配置代码：未在当前应用源码和Gradle中发现
+完整Android编译/真实签名/APK安装/在线地图/手机操作：未验证（本环境无完整SDK、Gradle及固定签名密钥）
+
+变更文件：
+.github/workflows/build.yml
+FEATURE_STATUS.md
+README.md
+android/app/build.gradle
+android/app/src/main/java/io/bmsride/monitor/AmapHistoryActivity.java
+android/app/src/main/java/io/bmsride/monitor/Rev7Ui.java
+build-packages.sh
+docs/REV20_AMAP_HISTORY.md
+tests/result.txt
+tests/run.sh
+tests/syntax-result.txt
+
+新增文件：
+android/app/src/main/java/io/bmsride/monitor/AmapWebTrack.java
+android/app/src/main/java/io/bmsride/monitor/AmapWebUrls.java
+docs/REV21_AMAP_WEB.md
+tests/AmapWebTrackTest.java
+tests/AmapWebUrlsTest.java

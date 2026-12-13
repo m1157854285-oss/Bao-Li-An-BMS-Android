@@ -1,12 +1,11 @@
-# 保锂安 V6.6.6 rev19（versionCode 30）
+# 保锂安 V6.6.6 rev21（versionCode 32）
 
-基于 rev18，电芯柱图分行加粗、柱顶三位小数电压；仪表布局支持排序、保存、默认恢复；清理已废弃功能的入口及后台任务。保留基础监测、里程、历史地图、历史、提醒和固定签名。旧数据不主动清空。分析页仍为空状态。
+基于用户提供的 rev20 完整源码。历史骑行详情改用高德官方免 Key 网页嵌入接口，在应用内部 WebView 查看区域道路地图及电动车、自行车、步行规划；保留真实离线 GPS 轨迹。网页规划不是实际骑行路线。旧高德 Android SDK、Key 设置、SHA-1 申请流程不再使用。地图需联网，网页可用性和手机交互待真机验证。
 
-- [新版更新及编译教程](docs/REV19_CHART_ORDER_CLEANUP.md)
+- [rev21 地图使用及更新教程](docs/REV21_AMAP_WEB.md)
 - [固定签名说明](docs/FIXED_SIGNING.md)
-- [rev18 地图说明](docs/REV18_MAP_UI.md)
 - [历史功能清单及本次变更](FEATURE_STATUS.md)
-- `bash tests/run.sh`：17组核心 Java 测试（含柱图刻度和仪表排序）
+- `bash tests/run.sh`：20 个核心 Java 测试类（另有两个历史停用测试占位文件）
 - `bash build-packages.sh check-signing`：验证固定签名，需已有三个 Secrets
 
-应用包名 io.bmsride.monitor、版本名6.6.6、应用名称保锂安不变；内部版本号30，继续使用原固定签名。未运行完整Android SDK编译或手机实机测试。
+应用包名 io.bmsride.monitor、版本名 6.6.6、应用名称保锂安不变；内部版本号32。未执行完整 Android SDK 编译及真机地图测试。

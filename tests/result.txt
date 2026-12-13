@@ -1,9 +1,12 @@
+AmapWebTrack PASS 15 checks
+15 URL builder checks passed
 PASS opt-in / connected gate / stationary noise / two distinct fixes / accuracy / pause and reconnect / ride clock
 CellChartScale PASS 12 checks
 DashboardOrder PASS 10 checks
 PASS delayed peak / speed accuracy / session boundaries
 PASS sub-second accepted GPS peak retained / integer maximum display
 PASS GPS walking / immediate start / near-zero / riding / gaps / stale-invalid / reset
+HistoryRoute PASS: valid points, invalid coordinates, explicit breaks and order
 PASS last validated MAC matching / unnamed advertisement / wrong device rejection / new target replacement
 PASS capacity frame candidate cycle count / zero / unavailable
 PASS 20S 3mV / three probes / flags / malformed and stale data

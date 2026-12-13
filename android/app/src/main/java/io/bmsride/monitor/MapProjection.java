@@ -1,5 +1,5 @@
 package io.bmsride.monitor;
-/** Normalized Web Mercator coordinates for WGS84 GPS and OSM tiles. */
+/** Normalized Web Mercator coordinates for WGS84 GPS offline route. */
 final class MapProjection {
  static final int MAX_ZOOM=19;
  static final double LIMIT=85.0511287798066;

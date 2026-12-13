@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ROOT=$PWD
 OUT="$ROOT/installers"
-APK_NAME=BMS_Ride20_Android_v6.6.6_r19.apk
+APK_NAME=BMS_Ride20_Android_v6.6.6_r21.apk
 APP_ID=io.bmsride.monitor
 for var in BMS_RELEASE_KEYSTORE_B64 BMS_RELEASE_KEYSTORE_PASSWORD BMS_RELEASE_CERT_SHA256; do
   if [[ -z "${!var:-}" ]]; then echo "Missing signing secret: $var" >&2; exit 2; fi
@@ -38,7 +38,7 @@ test -x "$bt/apksigner" && test -x "$bt/zipalign" && test -x "$bt/aapt"
 (cd android && env -u BMS_RELEASE_KEYSTORE_B64 -u BMS_RELEASE_KEYSTORE_PASSWORD -u BMS_RELEASE_CERT_SHA256 gradle --no-daemon :app:assembleRelease)
 apk="$ROOT/android/app/build/outputs/apk/release/app-release-unsigned.apk"
 test -s "$apk"
-"$bt/zipalign" -f 4 "$apk" "$KEYS/aligned.apk"
+"$bt/zipalign" -P 16 -f 4 "$apk" "$KEYS/aligned.apk"
 "$bt/apksigner" sign --ks "$KEYS/signing.p12" --ks-type PKCS12 --ks-key-alias bms-release --ks-pass env:BMS_RELEASE_KEYSTORE_PASSWORD --key-pass env:BMS_RELEASE_KEYSTORE_PASSWORD --out "$KEYS/signed.apk" "$KEYS/aligned.apk"
 "$bt/apksigner" verify --verbose --print-certs "$KEYS/signed.apk" | tee "$OUT/APK-signature.txt"
 verified=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$OUT/APK-signature.txt" | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')
