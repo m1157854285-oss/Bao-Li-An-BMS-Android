@@ -29,7 +29,7 @@ final class AdvancedEngine {
   boolean b=j.optBoolean("bmsValid"),g=j.optBoolean("gpsValid"),ride=e.s.gps&&!e.autoPaused;
   String dev=e.scope();if(!dev.equals(device))switchDevice(dev);if(!e.id.equals(rideId))resetRide();long wall=System.currentTimeMillis();
   double v=d(j,"voltage"),a=d(j,"current"),soc=d(j,"soc"),speed=d(j,"speed");double[] cs=arr(j.optJSONArray("cells")),ts=arr(j.optJSONArray("temps"));double temp=ts.length>0?ts[0]:Double.NaN;boolean valid=b&&Double.isFinite(v)&&Double.isFinite(a);
-  // Capacity CSV export and low-SOC alerts are still exposed. Do not delete their input calculations.
+  // Keep stored capacity observations, backups and shared inputs for existing load alerts.
   if(valid){Rev8Math.BatterySample s=new Rev8Math.BatterySample(t,v,a,soc,temp,cs);if(s.valid()){Rev8Math.CapacityObservation obs=capacity.add(s);if(obs!=null)put("capacity",new JSONObject().put("ah",obs.ah).put("temp",obs.temperature).put("drop",obs.socDrop));if(prev!=null)for(int i=0;i<cs.length;i++){double r=Rev8Math.dynamicMilliOhms(prev,s,i);if(Double.isFinite(r))cellSag=max(cellSag,prev.cells[i]-cs[i]);}prev=s;}else{prev=null;capacity.gap();}if(!wasConnected)put("timeline",new JSONObject().put("type","连接电池").put("soc",n(soc)));previousTemp=temp;}
   else{capacity.gap();prev=null;if(wasConnected)put("timeline",new JSONObject().put("type","连接中断"));}
   boolean stationary=g&&speed<1;if(valid&&a>.3&&(!ride||stationary)&&(stationary||!e.s.gpsListening)){if(positiveSince<0)positiveSince=t;}else positiveSince=-1;charging=positiveSince>=0&&t-positiveSince>=30000;

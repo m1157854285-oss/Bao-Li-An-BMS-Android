@@ -1,1 +1,55 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:orientation="vertical" android:padding="12dp" android:background="#142438" android:layout_width="match_parent" android:layout_height="match_parent"><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="保锂安 · 最近监测" android:textColor="#54df9d" android:textSize="16sp" android:textStyle="bold"/><TextView android:id="@+id/widget_data" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#edf2fa" android:textSize="13sp"/></LinearLayout>
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:padding="8dp" android:background="@drawable/widget_surface" android:gravity="center_vertical">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" >
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="保锂安" android:textColor="#EDF2FA" android:textSize="13sp" android:textStyle="bold" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+        <TextView android:id="@+id/widget_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="待监测" android:textColor="#9AADC4" android:textSize="10sp" android:textStyle="bold" android:gravity="end" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="3dp">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="电池电量" android:textColor="#9AADC4" android:textSize="10sp" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+            <TextView android:id="@+id/widget_soc" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textColor="#54DF9D" android:textSize="24sp" android:textStyle="bold" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/widget_range_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="预计续航" android:textColor="#9AADC4" android:textSize="10sp" android:gravity="end" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+            <TextView android:id="@+id/widget_range" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textColor="#7DD3FC" android:textSize="19sp" android:textStyle="bold" android:gravity="end" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+        </LinearLayout>
+    </LinearLayout>
+    <ProgressBar android:id="@+id/widget_soc_bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="5dp" android:layout_marginTop="3dp" android:indeterminate="false" android:max="1000" android:progress="0" android:minHeight="5dp" android:maxHeight="5dp" android:progressDrawable="@drawable/widget_progress" android:contentDescription="电池电量进度"/>
+    <LinearLayout android:id="@+id/widget_more" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="4dp">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/widget_tile" android:paddingLeft="5dp" android:paddingRight="5dp" android:paddingTop="3dp" android:paddingBottom="3dp" >
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="总电压" android:textColor="#9AADC4" android:textSize="9sp" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+            <TextView android:id="@+id/widget_voltage" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textColor="#EDF2FA" android:textSize="12sp" android:textStyle="bold" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/widget_tile" android:paddingLeft="5dp" android:paddingRight="5dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:layout_marginStart="4dp" >
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="电流" android:textColor="#9AADC4" android:textSize="9sp" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+            <TextView android:id="@+id/widget_current" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textColor="#EDF2FA" android:textSize="12sp" android:textStyle="bold" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/widget_tile" android:paddingLeft="5dp" android:paddingRight="5dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:layout_marginStart="4dp" >
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="电池功率" android:textColor="#9AADC4" android:textSize="9sp" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+            <TextView android:id="@+id/widget_power" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textColor="#EDF2FA" android:textSize="12sp" android:textStyle="bold" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="4dp">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/widget_tile" android:paddingLeft="5dp" android:paddingRight="5dp" android:paddingTop="3dp" android:paddingBottom="3dp" >
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="电芯压差" android:textColor="#9AADC4" android:textSize="9sp" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+            <TextView android:id="@+id/widget_delta" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textColor="#EDF2FA" android:textSize="12sp" android:textStyle="bold" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/widget_tile" android:paddingLeft="5dp" android:paddingRight="5dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:layout_marginStart="4dp" >
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="单次里程" android:textColor="#9AADC4" android:textSize="9sp" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+            <TextView android:id="@+id/widget_trip" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textColor="#EDF2FA" android:textSize="12sp" android:textStyle="bold" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/widget_tile" android:paddingLeft="5dp" android:paddingRight="5dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:layout_marginStart="4dp" >
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="累计总里程" android:textColor="#9AADC4" android:textSize="9sp" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+            <TextView android:id="@+id/widget_total" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textColor="#EDF2FA" android:textSize="12sp" android:textStyle="bold" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+        </LinearLayout>
+    </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="4dp">
+        <TextView android:id="@+id/widget_speed" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="车速 —" android:textColor="#7DD3FC" android:textSize="10sp" android:textStyle="bold" android:gravity="start" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+        <TextView android:id="@+id/widget_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="暂无采样" android:textColor="#9AADC4" android:textSize="9sp" android:gravity="end" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end"/>
+    </LinearLayout>
+</LinearLayout>
