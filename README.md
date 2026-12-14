@@ -1,12 +1,12 @@
-# 保锂安 V6.6.6 rev22（versionCode 33）
+# 保锂安 V6.6.6 rev23（versionCode 34）
 
-基于 rev21 完整源码。历史列表“详情与道路地图”直接打开免 Key 高德网页，普通行程默认电动车规划；复杂行程优先全程区域图，可按真实采样点分段规划并切换原始GPS。按所点行程ID取数据，在线/离线共享坐标解析和断点；不改写已保存的历史。网页规划不是实际骑行轨迹。应用内取消二次确认，联网入口前提示数据发送范围，保留纯离线详情入口。
+基于 rev22 完整源码：移除分析页面及底部入口，适配总览/骑行/历史/设备四页。去掉异常/充电/健康记录专用 CSV 导出，保留记录、查询、骑行 CSV、日志 CSV 及 JSON 备份。原异常声音通知已具备，保留原通知渠道及阈值。重做桌面小组件，支持紧凑/展开尺寸、进度条、监测状态及采样时间。高德免 Key 一键地图及历史轨迹逻辑不变。
 
-- [rev22 变更、更新教程及验收](docs/REV22_DIRECT_AMAP.md)
-- [rev21 地图历史说明](docs/REV21_AMAP_WEB.md)
+- [rev23 变更、更新与验收](docs/REV23_WIDGET_UI.md)
+- [rev22 地图说明](docs/REV22_DIRECT_AMAP.md)
 - [固定签名说明](docs/FIXED_SIGNING.md)
 - [历史功能清单及本次变更](FEATURE_STATUS.md)
-- `bash tests/run.sh`：21个核心测试类（另有两个历史停用测试占位）
+- `bash tests/run.sh`：22个核心测试类（另有2个历史停用测试占位）
 - `bash build-packages.sh check-signing`：验证固定签名，需已有三个 Secrets
 
-应用包名 io.bmsride.monitor、版本名 6.6.6、应用名称保锂安不变；内部版本号33。未执行完整 Android SDK 编译及真机地图测试。
+包名 io.bmsride.monitor、版本名 6.6.6、应用名称保锂安不变；内部版本号34。未完成 Android 全量编译、签名 APK 与真机测试。

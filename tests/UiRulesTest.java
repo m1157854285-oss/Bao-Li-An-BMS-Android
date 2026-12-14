@@ -3,7 +3,8 @@ import java.util.*;
 public class UiRulesTest {
  static void check(boolean b){if(!b)throw new AssertionError();}
  public static void main(String[] args){
-  check(UiRules.dragTarget(0,-5)==1);check(UiRules.dragTarget(0,5)==-1);check(UiRules.dragTarget(2,-5)==-1);check(UiRules.dragTarget(2,5)==1);check(UiRules.dragTarget(1,0)==-1);
+  check(UiRules.dragTarget(0,-5)==1);check(UiRules.dragTarget(0,5)==-1);check(UiRules.PAGE_COUNT==4);check(UiRules.dragTarget(2,-5)==3);check(UiRules.dragTarget(3,-5)==-1);check(UiRules.dragTarget(3,5)==2);check(UiRules.dragTarget(2,5)==1);check(UiRules.dragTarget(1,0)==-1);
+  check(UiRules.exportAllowed("backup")&&UiRules.exportAllowed("ride")&&UiRules.exportAllowed("log"));for(String k:new String[]{"charge","event","capacity","parking","timeline","",null})check(!UiRules.exportAllowed(k));
   check(!UiRules.commitDrag(80,400,1500));check(UiRules.commitDrag(120,400,1500));check(UiRules.commitDrag(65,400,60));check(!UiRules.commitDrag(15,400,50));
   List<String> a=new ArrayList<>(Arrays.asList("unknown1","LK8625-A","unknown2","LK8625-B","active"));a.sort(Comparator.comparingInt(s->UiRules.devicePriority(s.equals("active"),s.startsWith("LK8625-"))));check(a.equals(Arrays.asList("active","LK8625-A","LK8625-B","unknown1","unknown2")));
   Map<String,String> scanned=new LinkedHashMap<>();scanned.put("other","other");Map<String,String> visible=UiRules.withActive(scanned,"active","active");check(new ArrayList<>(visible.keySet()).equals(Arrays.asList("active","other")));check(scanned.size()==1);scanned.put("active","advertisement");check(UiRules.withActive(scanned,"active","current").size()==2&&UiRules.withActive(scanned,"active","current").get("active").equals("current"));check(UiRules.withActive(scanned,"",null).size()==2);
